@@ -1,67 +1,51 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    const MENU_URL =
+        "https://jaydipraithatha10.github.io/jyoti-digital-menu/";
+
     const productNameInput = document.getElementById("productName");
     const imageNameInput = document.getElementById("imageName");
     const createButton = document.getElementById("createProduct");
-    const resultBox = document.getElementById("productLinkResult");
 
     const poster = document.getElementById("productPoster");
+    const previewName = document.getElementById("previewName");
 
-    const shopURL = "https://jaydipraithatha10.github.io/jyoti-digital-menu/";
+    let productName = "Sing Chikki";
+    let imageName = "jyoti_sing_chikki.webp";
 
-    let currentProductURL = window.location.href;
-
-    function getProductURL(name, image) {
-        const baseURL = window.location.origin + window.location.pathname;
-
-        return baseURL +
-            "?name=" + encodeURIComponent(name) +
-            "&image=" + encodeURIComponent(image);
-    }
+    let productImageURL = new URL(imageName, window.location.href).href;
 
     // CREATE PRODUCT
 
     createButton.addEventListener("click", function () {
 
-        const productName = productNameInput.value.trim();
-        const imageName = imageNameInput.value.trim();
+        const enteredName = productNameInput.value.trim();
+        const enteredImage = imageNameInput.value.trim();
 
-        if (!productName || !imageName) {
+        if (!enteredName || !enteredImage) {
             alert("Please enter Product Name and Photo Filename.");
             return;
         }
 
-        const productURL = getProductURL(productName, imageName);
+        productName = enteredName;
+        imageName = enteredImage;
 
-        currentProductURL = productURL;
+        productImageURL =
+            new URL(imageName, window.location.href).href;
 
-        poster.src = imageName;
-        poster.alt = productName;
+        poster.src = productImageURL;
+        poster.alt = productName + " - Jyoti Gruh Udhyog";
 
-        resultBox.innerHTML = `
-            <p><strong>Product Link Ready!</strong></p>
-            <input type="text" id="generatedLink" readonly>
-            <button id="copyGeneratedLink">COPY LINK</button>
-            <button id="openGeneratedLink">PREVIEW PRODUCT</button>
-        `;
+        previewName.textContent = productName;
 
-        document.getElementById("generatedLink").value = productURL;
+        poster.onload = function () {
+            alert("Product created successfully!");
+        };
 
-        document.getElementById("copyGeneratedLink")
-            .addEventListener("click", async function () {
-                try {
-                    await navigator.clipboard.writeText(productURL);
-                    alert("Product link copied!");
-                } catch (error) {
-                    alert("Please copy the link manually.");
-                }
-            });
-
-        document.getElementById("openGeneratedLink")
-            .addEventListener("click", function () {
-                window.open(productURL, "_blank");
-            });
+        poster.onerror = function () {
+            alert("Photo not found. Check GitHub photo filename.");
+        };
 
     });
 
@@ -69,125 +53,155 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const params = new URLSearchParams(window.location.search);
 
-    const urlProductName = params.get("name");
-    const urlImageName = params.get("image");
+    const urlName = params.get("name");
+    const urlImage = params.get("image");
 
-    if (urlProductName) {
-        productNameInput.value = urlProductName;
+    if (urlName && urlImage) {
+
+        productName = urlName;
+        imageName = urlImage;
+
+        productImageURL =
+            new URL(imageName, window.location.href).href;
+
+        productNameInput.value = productName;
+        imageNameInput.value = imageName;
+
+        previewName.textContent = productName;
+        poster.src = productImageURL;
+        poster.alt = productName;
+
     }
 
-    if (urlImageName) {
-        imageNameInput.value = urlImageName;
+    // SHARE MESSAGE
+
+    function getShareMessage() {
+
+        return (
+            "🪔 JYOTI GRUH UDHYOG - RAJKOT\n\n" +
+            productName + "\n" +
+            "Premium Quality • Premium Taste\n\n" +
+            "🛒 VISIT OUR WEBSITE & ORDER NOW:\n" +
+            MENU_URL +
+            "\n\n📞 9712149344"
+        );
+
     }
 
-    if (urlProductName && urlImageName) {
-        poster.src = urlImageName;
-        poster.alt = urlProductName;
+    // SHARE PRODUCT PHOTO + WEBSITE LINK
+
+    async function shareProductPhoto() {
+
+        try {
+
+            const response = await fetch(productImageURL);
+
+            if (!response.ok) {
+                throw new Error("Photo not found");
+            }
+
+            const blob = await response.blob();
+
+            const file = new File(
+                [blob],
+                "jyoti-product.webp",
+                { type: blob.type || "image/webp" }
+            );
+
+            if (
+                navigator.canShare &&
+                navigator.canShare({
+                    files: [file]
+                })
+            ) {
+
+                await navigator.share({
+                    title: productName + " - Jyoti Gruh Udhyog",
+                    text: getShareMessage(),
+                    files: [file]
+                });
+
+            } else {
+
+                alert(
+                    "Photo sharing is not supported. Please download the photo and share it with the website link."
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error(error);
+            alert("Unable to share photo. Please check the photo filename.");
+
+        }
+
     }
 
-    // SHOP NOW
+    // SHARE PHOTO BUTTON
 
-    document.querySelector(".shop-btn").href = shopURL;
+    document.getElementById("sharePhoto")
+        .addEventListener("click", shareProductPhoto);
 
     // WHATSAPP SHARE
 
-    const whatsappButton = document.getElementById("whatsappShare");
-
-    if (whatsappButton) {
-        whatsappButton.addEventListener("click", function () {
-            const message =
-                "🪔 JYOTI GRUH UDHYOG - RAJKOT\n\n" +
-                "Premium " + (urlProductName || productNameInput.value || "Products") +
-                "\nPremium Quality • Premium Taste\n\n" +
-                "🛒 SHOP NOW 👇\n" + shopURL +
-                "\n\nView Product:\n" + currentProductURL +
-                "\n📞 9712149344";
-
-            window.open(
-                "https://wa.me/?text=" + encodeURIComponent(message),
-                "_blank"
-            );
-        });
-    }
+    document.getElementById("whatsappShare")
+        .addEventListener("click", shareProductPhoto);
 
     // FACEBOOK SHARE
 
-    const facebookButton = document.getElementById("facebookShare");
+    document.getElementById("facebookShare")
+        .addEventListener("click", function () {
 
-    if (facebookButton) {
-        facebookButton.addEventListener("click", function () {
-            window.open(
+            const facebookURL =
                 "https://www.facebook.com/sharer/sharer.php?u=" +
-                encodeURIComponent(currentProductURL),
-                "_blank"
+                encodeURIComponent(MENU_URL);
+
+            window.open(
+                facebookURL,
+                "_blank",
+                "width=650,height=550"
             );
+
         });
-    }
-
-    // COPY LINK
-
-    const copyButton = document.getElementById("copyLink");
-
-    if (copyButton) {
-        copyButton.addEventListener("click", async function () {
-            try {
-                await navigator.clipboard.writeText(currentProductURL);
-                alert("Product link copied!");
-            } catch (error) {
-                alert("Please copy the URL from browser.");
-            }
-        });
-    }
-
-    // DOWNLOAD PHOTO
-
-    const downloadButton = document.getElementById("downloadPhoto");
-
-    if (downloadButton) {
-        downloadButton.addEventListener("click", function () {
-            const link = document.createElement("a");
-            link.href = poster.src;
-            link.download = "jyoti-product.webp";
-            link.click();
-        });
-    }
-
-    // SHARE POSTER
-
-    const shareButton = document.getElementById("sharePhoto");
-
-    if (shareButton) {
-        shareButton.addEventListener("click", async function () {
-            try {
-                const response = await fetch(poster.src);
-                const blob = await response.blob();
-                const file = new File([blob], "jyoti-product.webp", {
-                    type: blob.type
-                });
-
-                if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                    await navigator.share({
-                        files: [file],
-                        title: "Jyoti Gruh Udhyog",
-                        text: "Premium Quality • Premium Taste"
-                    });
-                } else {
-                    alert("Photo sharing is not supported on this device.");
-                }
-            } catch (error) {
-                alert("Unable to share photo.");
-            }
-        });
-    }
 
     // INSTAGRAM SHARE
 
-    const instagramButton = document.getElementById("instagramShare");
+    document.getElementById("instagramShare")
+        .addEventListener("click", shareProductPhoto);
 
-    if (instagramButton) {
-        instagramButton.addEventListener("click", function () {
-            window.open("https://www.instagram.com/", "_blank");
+    // COPY WEBSITE LINK
+
+    document.getElementById("copyLink")
+        .addEventListener("click", async function () {
+
+            try {
+
+                await navigator.clipboard.writeText(MENU_URL);
+                alert("Jyoti Digital Menu link copied!");
+
+            } catch (error) {
+
+                prompt("Copy Website Link:", MENU_URL);
+
+            }
+
         });
-    }
+
+    // DOWNLOAD PRODUCT PHOTO
+
+    document.getElementById("downloadPhoto")
+        .addEventListener("click", function () {
+
+            const link = document.createElement("a");
+
+            link.href = productImageURL;
+            link.download = imageName;
+
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+        });
 
 });
