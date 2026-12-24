@@ -1,183 +1,193 @@
 
-/* =====================================
-   JYOTI CTA
-   SOCIAL MARKETING SYSTEM
-===================================== */
+document.addEventListener("DOMContentLoaded", function () {
 
-document.addEventListener("DOMContentLoaded", () => {
-
-    const params = new URLSearchParams(location.search);
-
-    const productName = params.get("name") || "Sing Chikki";
-    const imageName = params.get("image") || "jyoti_sing_chikki.webp";
+    const productNameInput = document.getElementById("productName");
+    const imageNameInput = document.getElementById("imageName");
+    const createButton = document.getElementById("createProduct");
+    const resultBox = document.getElementById("productLinkResult");
 
     const poster = document.getElementById("productPoster");
 
-    const shopURL =
-        "https://jaydipraithatha10.github.io/jyoti-digital-menu/";
+    const shopURL = "https://jaydipraithatha10.github.io/jyoti-digital-menu/";
 
-    const pageURL = window.location.href;
+    let currentProductURL = window.location.href;
 
-    const imageURL = new URL(imageName, location.href);
+    function getProductURL(name, image) {
+        const baseURL = window.location.origin + window.location.pathname;
 
-    poster.src = imageURL.href;
-    poster.alt = productName + " - Jyoti Gruh Udhyog";
-
-    // MARKETING MESSAGE
-
-    const message =
-        "🪔 JYOTI GRUH UDHYOG - RAJKOT\n\n" +
-        "Premium " + productName + "\n" +
-        "Premium Quality • Premium Taste\n\n" +
-        "🛒 SHOP NOW 👇\n" +
-        shopURL +
-        "\n\n📞 9712149344";
-
-    // GET PRODUCT PHOTO
-
-    async function getPhoto() {
-
-        const response = await fetch(imageURL.href);
-
-        if (!response.ok) {
-            throw new Error("Product photo not found");
-        }
-
-        const blob = await response.blob();
-
-        return new File(
-            [blob],
-            productName.replace(/[^a-z0-9]/gi, "-") + ".webp",
-            { type: blob.type || "image/webp" }
-        );
+        return baseURL +
+            "?name=" + encodeURIComponent(name) +
+            "&image=" + encodeURIComponent(image);
     }
 
-    // SHARE PHOTO + SHOP LINK
+    // CREATE PRODUCT
 
-    document.getElementById("sharePhoto")
-        .addEventListener("click", async () => {
+    createButton.addEventListener("click", function () {
 
-            try {
+        const productName = productNameInput.value.trim();
+        const imageName = imageNameInput.value.trim();
 
-                const file = await getPhoto();
+        if (!productName || !imageName) {
+            alert("Please enter Product Name and Photo Filename.");
+            return;
+        }
 
-                if (navigator.canShare &&
-                    navigator.canShare({ files: [file] })) {
+        const productURL = getProductURL(productName, imageName);
 
-                    await navigator.share({
-                        files: [file],
-                        title: productName,
-                        text: message
-                    });
+        currentProductURL = productURL;
 
-                } else {
+        poster.src = imageName;
+        poster.alt = productName;
 
-                    alert("Photo sharing is not supported. Please download the poster.");
+        resultBox.innerHTML = `
+            <p><strong>Product Link Ready!</strong></p>
+            <input type="text" id="generatedLink" readonly>
+            <button id="copyGeneratedLink">COPY LINK</button>
+            <button id="openGeneratedLink">PREVIEW PRODUCT</button>
+        `;
 
+        document.getElementById("generatedLink").value = productURL;
+
+        document.getElementById("copyGeneratedLink")
+            .addEventListener("click", async function () {
+                try {
+                    await navigator.clipboard.writeText(productURL);
+                    alert("Product link copied!");
+                } catch (error) {
+                    alert("Please copy the link manually.");
                 }
+            });
 
-            } catch (error) {
-                console.error(error);
-                if (error.name !== "AbortError") {
-                    alert("Unable to share photo. Please try again.");
-                }
-            }
-        });
+        document.getElementById("openGeneratedLink")
+            .addEventListener("click", function () {
+                window.open(productURL, "_blank");
+            });
+
+    });
+
+    // LOAD PRODUCT FROM URL
+
+    const params = new URLSearchParams(window.location.search);
+
+    const urlProductName = params.get("name");
+    const urlImageName = params.get("image");
+
+    if (urlProductName) {
+        productNameInput.value = urlProductName;
+    }
+
+    if (urlImageName) {
+        imageNameInput.value = urlImageName;
+    }
+
+    if (urlProductName && urlImageName) {
+        poster.src = urlImageName;
+        poster.alt = urlProductName;
+    }
+
+    // SHOP NOW
+
+    document.querySelector(".shop-btn").href = shopURL;
 
     // WHATSAPP SHARE
 
-    document.getElementById("whatsappShare")
-        .addEventListener("click", () => {
+    const whatsappButton = document.getElementById("whatsappShare");
 
-            const url =
-                "https://wa.me/?text=" +
-                encodeURIComponent(message + "\n" + pageURL);
+    if (whatsappButton) {
+        whatsappButton.addEventListener("click", function () {
+            const message =
+                "🪔 JYOTI GRUH UDHYOG - RAJKOT\n\n" +
+                "Premium " + (urlProductName || productNameInput.value || "Products") +
+                "\nPremium Quality • Premium Taste\n\n" +
+                "🛒 SHOP NOW 👇\n" + shopURL +
+                "\n\nView Product:\n" + currentProductURL +
+                "\n📞 9712149344";
 
-            window.open(url, "_blank");
-
+            window.open(
+                "https://wa.me/?text=" + encodeURIComponent(message),
+                "_blank"
+            );
         });
+    }
 
     // FACEBOOK SHARE
 
-    document.getElementById("facebookShare")
-        .addEventListener("click", () => {
+    const facebookButton = document.getElementById("facebookShare");
 
-            const url =
+    if (facebookButton) {
+        facebookButton.addEventListener("click", function () {
+            window.open(
                 "https://www.facebook.com/sharer/sharer.php?u=" +
-                encodeURIComponent(pageURL);
-
-            window.open(url, "_blank");
-
+                encodeURIComponent(currentProductURL),
+                "_blank"
+            );
         });
+    }
 
-    // INSTAGRAM PHOTO SHARE
+    // COPY LINK
 
-    document.getElementById("instagramShare")
-        .addEventListener("click", async () => {
+    const copyButton = document.getElementById("copyLink");
 
+    if (copyButton) {
+        copyButton.addEventListener("click", async function () {
             try {
+                await navigator.clipboard.writeText(currentProductURL);
+                alert("Product link copied!");
+            } catch (error) {
+                alert("Please copy the URL from browser.");
+            }
+        });
+    }
 
-                const file = await getPhoto();
+    // DOWNLOAD PHOTO
 
-                if (navigator.canShare &&
-                    navigator.canShare({ files: [file] })) {
+    const downloadButton = document.getElementById("downloadPhoto");
 
+    if (downloadButton) {
+        downloadButton.addEventListener("click", function () {
+            const link = document.createElement("a");
+            link.href = poster.src;
+            link.download = "jyoti-product.webp";
+            link.click();
+        });
+    }
+
+    // SHARE POSTER
+
+    const shareButton = document.getElementById("sharePhoto");
+
+    if (shareButton) {
+        shareButton.addEventListener("click", async function () {
+            try {
+                const response = await fetch(poster.src);
+                const blob = await response.blob();
+                const file = new File([blob], "jyoti-product.webp", {
+                    type: blob.type
+                });
+
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
                     await navigator.share({
                         files: [file],
-                        title: productName,
-                        text: message
+                        title: "Jyoti Gruh Udhyog",
+                        text: "Premium Quality • Premium Taste"
                     });
-
                 } else {
-
-                    alert("Please download the poster and upload it to Instagram Story.");
-
+                    alert("Photo sharing is not supported on this device.");
                 }
-
             } catch (error) {
-                console.error(error);
-                if (error.name !== "AbortError") {
-                    alert("Unable to share poster.");
-                }
+                alert("Unable to share photo.");
             }
-
         });
+    }
 
-    // COPY SHOP LINK
+    // INSTAGRAM SHARE
 
-    document.getElementById("copyLink")
-        .addEventListener("click", async () => {
+    const instagramButton = document.getElementById("instagramShare");
 
-            try {
-
-                await navigator.clipboard.writeText(pageURL);
-                alert("Product SHOP NOW link copied!");
-
-            } catch (error) {
-
-                alert("Unable to copy link.");
-
-            }
-
+    if (instagramButton) {
+        instagramButton.addEventListener("click", function () {
+            window.open("https://www.instagram.com/", "_blank");
         });
-
-    // DOWNLOAD POSTER
-
-    document.getElementById("downloadPhoto")
-        .addEventListener("click", () => {
-
-            const link = document.createElement("a");
-
-            link.href = imageURL.href;
-            link.download =
-                productName.replace(/[^a-z0-9]/gi, "-") + ".webp";
-
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-
-        });
-
-    console.log("Jyoti Social Marketing System Ready!");
+    }
 
 });
