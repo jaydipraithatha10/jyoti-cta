@@ -5,92 +5,125 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Jyoti Gruh Udhyog | Shop Now</title>
+    <title>Jyoti Gruh Udhyog | Product CTA</title>
 
-    <meta name="description"
-          content="Jyoti Gruh Udhyog Rajkot - Premium Quality, Premium Taste. Shop our delicious products.">
+    <meta name="description" content="Jyoti Gruh Udhyog Rajkot - Premium Quality Premium Taste">
 
+    <meta property="og:title" content="Jyoti Gruh Udhyog - Rajkot">
+    <meta property="og:description" content="Premium Quality • Premium Taste">
+    <meta property="og:image" content="https://jaydipraithatha10.github.io/jyoti-cta/jyoti_sing_chikki.webp">
+    <meta property="og:url" content="https://jaydipraithatha10.github.io/jyoti-cta/">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Jyoti Gruh Udhyog">
-    <meta property="og:title" content="Jyoti Gruh Udhyog - Premium Products">
-    <meta property="og:description"
-          content="Taste of Home in Every Bite. Click SHOP NOW to explore our products.">
-
-    <meta property="og:image"
-          content="https://jaydipraithatha10.github.io/jyoti-cta/jyoti_sing_chikki.webp">
-
-    <meta property="og:url"
-          content="https://jaydipraithatha10.github.io/jyoti-cta/">
-
-    <meta name="twitter:card" content="summary_large_image">
-
-    <meta name="theme-color" content="#54260d">
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<main class="poster-container">
+    <header class="header">
+        <h1>🪔 JYOTI GRUH UDHYOG</h1>
+        <p>Rajkot | Premium Quality • Premium Taste</p>
+    </header>
 
-    <img
-        id="productPoster"
-        src="jyoti_sing_chikki.webp"
-        alt="Jyoti Gruh Udhyog Product Poster"
-        class="poster"
-    >
+    <main>
 
-    <div class="cta-area">
+        <!-- CREATE PRODUCT SECTION -->
 
-        <a
-            href="https://jaydipraithatha10.github.io/jyoti-digital-menu/"
-            class="shop-btn"
-            target="_blank"
-        >
-            🛒 SHOP NOW
-        </a>
+        <section class="create-product">
 
-    </div>
+            <h2>✨ Create New Product</h2>
 
-    <section class="share-area">
+            <label for="productName">Product Name</label>
+            <input
+                type="text"
+                id="productName"
+                placeholder="Enter product name"
+            >
 
-        <h3>🪔 Share Jyoti Products</h3>
+            <label for="imageName">Photo Filename</label>
+            <input
+                type="text"
+                id="imageName"
+                placeholder="Example: methi_khakhra.webp"
+            >
 
-        <button id="sharePhoto" class="share-btn">
-            📤 SHARE PHOTO + SHOP LINK
-        </button>
+            <button id="createProduct" class="create-btn">
+                + CREATE PRODUCT
+            </button>
 
-        <button id="whatsappShare" class="share-btn">
-            🟢 WHATSAPP SHARE
-        </button>
+            <div id="productLinkResult"></div>
 
-        <button id="facebookShare" class="share-btn">
-            🔵 FACEBOOK SHARE
-        </button>
+        </section>
 
-        <button id="instagramShare" class="share-btn">
-            📸 INSTAGRAM PHOTO SHARE
-        </button>
+        <!-- PRODUCT POSTER -->
 
-        <button id="copyLink" class="share-btn">
-            🔗 COPY SHOP NOW LINK
-        </button>
+        <section class="poster-section">
 
-        <button id="downloadPhoto" class="share-btn">
-            ⬇ DOWNLOAD POSTER
-        </button>
+            <img
+                id="productPoster"
+                src="jyoti_sing_chikki.webp"
+                alt="Jyoti Gruh Udhyog Product"
+                class="poster"
+            >
 
-    </section>
+        </section>
+
+        <!-- SHOP NOW BUTTON -->
+
+        <section class="cta-area">
+
+            <a
+                href="https://jaydipraithatha10.github.io/jyoti-digital-menu/"
+                class="shop-btn"
+                target="_blank"
+            >
+                SHOP NOW
+            </a>
+
+        </section>
+
+        <!-- SHARE OPTIONS -->
+
+        <section class="share-section">
+
+            <h2>Share Your Product</h2>
+
+            <button id="sharePhoto" class="share-btn">
+                Share Poster
+            </button>
+
+            <button id="whatsappShare" class="share-btn whatsapp">
+                WhatsApp Share
+            </button>
+
+            <button id="facebookShare" class="share-btn facebook">
+                Facebook Share
+            </button>
+
+            <button id="instagramShare" class="share-btn instagram">
+                Instagram Share
+            </button>
+
+            <button id="copyLink" class="share-btn">
+                Copy Product Link
+            </button>
+
+            <button id="downloadPhoto" class="share-btn">
+                Download Poster
+            </button>
+
+        </section>
+
+    </main>
 
     <footer>
-        <p>Jyoti Gruh Udhyog • Rajkot</p>
+        <h3>🪔 Jyoti Gruh Udhyog</h3>
+        <p>Rajkot</p>
         <p>Premium Quality • Premium Taste</p>
         <p>📞 9712149344</p>
     </footer>
 
-</main>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>
