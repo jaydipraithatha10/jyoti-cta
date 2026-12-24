@@ -1,8 +1,6 @@
 
-
 /* =====================================
-   JYOTI GRUH UDHYOG
-   PREMIUM CTA LANDING PAGE
+   JYOTI CTA - PREMIUM DYNAMIC SYSTEM
 ===================================== */
 
 * {
@@ -11,112 +9,109 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
     font-family: Arial, sans-serif;
     background: #f7f0e4;
     min-height: 100vh;
+    padding: 15px;
 }
-
-/* MAIN CONTAINER */
 
 .poster-container {
     width: 100%;
     max-width: 650px;
-    margin: 0 auto;
-    padding: 12px;
+    margin: auto;
     text-align: center;
 }
-
-/* POSTER IMAGE */
 
 .poster {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 12px;
-    box-shadow: 0 5px 25px rgba(70, 40, 10, 0.18);
+    border-radius: 14px;
+    box-shadow: 0 6px 25px rgba(70, 40, 10, 0.18);
 }
 
-/* CTA AREA */
+/* SHOP NOW */
 
 .cta-area {
-    width: 100%;
-    padding: 20px 10px 30px;
+    padding: 20px 0;
 }
-
-/* SHOP NOW BUTTON */
 
 .shop-btn {
-    display: inline-flex;
-    align-items: center;
+    display: flex;
     justify-content: center;
-    gap: 10px;
-
+    align-items: center;
     width: 100%;
-    max-width: 400px;
-    min-height: 60px;
-
-    background: linear-gradient(
-        135deg,
-        #4b210d,
-        #9b5c20,
-        #60300f
-    );
-
+    min-height: 65px;
+    background: linear-gradient(135deg, #9b5c20, #54260d);
     color: #fff4d5;
+    border: 3px solid #d8ad58;
+    border-radius: 18px;
     text-decoration: none;
-
-    font-size: 23px;
+    font-size: 25px;
     font-weight: 800;
-    letter-spacing: 1.5px;
-
-    border: 2px solid #d8ad58;
-    border-radius: 12px;
-
-    box-shadow:
-        0 5px 0 #3c1b0b,
-        0 8px 18px rgba(60, 30, 10, 0.25);
-
-    transition: all 0.25s ease;
+    letter-spacing: 2px;
+    box-shadow: 0 6px 15px rgba(60, 30, 10, 0.2);
+    transition: 0.25s;
 }
-
-/* HOVER EFFECT */
 
 .shop-btn:hover {
     transform: translateY(-3px);
-    background: linear-gradient(
-        135deg,
-        #a66b29,
-        #60300f
-    );
-    box-shadow: 0 8px 18px rgba(60, 30, 10, 0.3);
 }
 
-/* CLICK EFFECT */
+/* SHARE SECTION */
 
-.shop-btn:active {
-    transform: translateY(2px);
-    box-shadow: 0 2px 5px rgba(60, 30, 10, 0.3);
+.share-area {
+    padding: 20px 0 35px;
 }
 
-/* MOBILE RESPONSIVE */
+.share-area h3 {
+    color: #54260d;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.share-btn {
+    display: block;
+    width: 100%;
+    min-height: 55px;
+    margin: 12px auto;
+    padding: 12px;
+    background: #fffaf0;
+    color: #54260d;
+    border: 2px solid #b88632;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(60, 30, 10, 0.1);
+    transition: 0.2s;
+}
+
+.share-btn:hover {
+    background: #54260d;
+    color: #fff4d5;
+}
+
+.share-btn:active {
+    transform: scale(0.98);
+}
+
+/* MOBILE */
 
 @media (max-width: 480px) {
 
-    .poster-container {
+    body {
         padding: 8px;
     }
 
-    .cta-area {
-        padding: 16px 5px 25px;
+    .shop-btn {
+        min-height: 58px;
+        font-size: 21px;
     }
 
-    .shop-btn {
-        min-height: 55px;
-        font-size: 20px;
+    .share-area h3 {
+        font-size: 19px;
     }
+
 }
