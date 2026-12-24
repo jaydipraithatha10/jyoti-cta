@@ -1,1 +1,122 @@
 
+
+/* =====================================
+   JYOTI GRUH UDHYOG
+   PREMIUM CTA LANDING PAGE
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f0e4;
+    min-height: 100vh;
+}
+
+/* MAIN CONTAINER */
+
+.poster-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 12px;
+    text-align: center;
+}
+
+/* POSTER IMAGE */
+
+.poster {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(70, 40, 10, 0.18);
+}
+
+/* CTA AREA */
+
+.cta-area {
+    width: 100%;
+    padding: 20px 10px 30px;
+}
+
+/* SHOP NOW BUTTON */
+
+.shop-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    max-width: 400px;
+    min-height: 60px;
+
+    background: linear-gradient(
+        135deg,
+        #4b210d,
+        #9b5c20,
+        #60300f
+    );
+
+    color: #fff4d5;
+    text-decoration: none;
+
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    border: 2px solid #d8ad58;
+    border-radius: 12px;
+
+    box-shadow:
+        0 5px 0 #3c1b0b,
+        0 8px 18px rgba(60, 30, 10, 0.25);
+
+    transition: all 0.25s ease;
+}
+
+/* HOVER EFFECT */
+
+.shop-btn:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(
+        135deg,
+        #a66b29,
+        #60300f
+    );
+    box-shadow: 0 8px 18px rgba(60, 30, 10, 0.3);
+}
+
+/* CLICK EFFECT */
+
+.shop-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 5px rgba(60, 30, 10, 0.3);
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 480px) {
+
+    .poster-container {
+        padding: 8px;
+    }
+
+    .cta-area {
+        padding: 16px 5px 25px;
+    }
+
+    .shop-btn {
+        min-height: 55px;
+        font-size: 20px;
+    }
+}
